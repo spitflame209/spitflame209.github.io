@@ -16,10 +16,12 @@ python -m http.server 8000
 
 ## Structure
 
-- `index.html` + `mainstyle.css`: the one-page portfolio, with a fixed nav, a welcome section, a 2×2 grid of project tiles (it collapses to one column under 768px) and profile links.
-- Each project tile has its own CSS class (`.tribute`, `.survey`, `.wpadmin`, `.techdoc`) that sets a screenshot from `profilepageassets/` as the tile background. To add or replace a tile, add the `<div class="project-tile X">` in `index.html`, add a matching `.X` background-image rule in `mainstyle.css` and put the screenshot in `profilepageassets/`. If the tile count changes from 4, also update `grid-template-rows` in `.projects-section` and the media query.
-- `projects/`: standalone freeCodeCamp-style pages (tribute, survey, tech doc, product), each paired with its own stylesheet (`<name>Page.html` + `<name>CSS.css`). They share nothing with the main page. `productPage.html` exists but currently has no tile in `index.html`.
-- Colour palette, reused by hand throughout `mainstyle.css` (there are no CSS variables): `rgb(97,119,141)`, `rgb(76,100,124)`, `rgb(185,188,190)`.
+- `index.html` + `mainstyle.css`: the one-page portfolio. It has a sticky header, a hero built around the headline "How can I help?", a Work list and a Get in touch section. The page uses 12-column grids (`.hero-body`, `.project-tile`) that collapse to one column at 640px.
+- Each project is an `<article class="project-tile">` holding a screenshot link (`.project-shot`, hidden from assistive tech because it duplicates the text link) and a `.project-text` block with a title, a one-line description and a link. To add a project, copy an article and put its screenshot in `profilepageassets/`; no CSS changes are needed.
+- `projects/`: standalone freeCodeCamp-style pages (tribute, survey, tech doc, product), each paired with its own stylesheet (`<name>Page.html` + `<name>CSS.css`). They share nothing with the main page. `productPage.html` exists but currently isn't listed in `index.html`.
+- The design tokens are CSS variables in `:root` in `mainstyle.css`: the colour palette (`--sky`, `--ink`, `--violet` from the favicon, `--mist`, `--line`), the fonts (Alegreya and Alegreya Sans, loaded from Google Fonts in `index.html`) and the type scale (`--step-*`). Reuse these rather than hard-coding new values.
+- Violet is used for the hero headline and for links only. Don't use it as a background or to highlight individual words.
+- The IDs `#welcome-section`, `#navbar`, `#projects`, `#profiles`, `#profile-link` and the `.project-tile` class are kept from the freeCodeCamp portfolio requirements, so don't rename them.
 
 ## Conventions / gotchas
 
